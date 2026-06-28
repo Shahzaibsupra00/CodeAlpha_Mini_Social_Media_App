@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Mini Social Media Platform</title>
+  <meta name="description" content="Log in to your Mini Social Media account to share, like, comment, and connect.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="dark-theme auth-body">
+  <div class="auth-wrapper container">
+    <div class="auth-card glassmorphic">
+      <div class="auth-header">
+        <a href="/index.html" class="logo">
+          <span class="logo-accent">Mini</span>Social
+        </a>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Enter your details to log in to your account</p>
+      </div>
+
+      <!-- Form for authentication -->
+      <form id="login-form" class="auth-form" novalidate>
+        <!-- Form Errors Banner -->
+        <div id="form-errors" class="form-errors-container hidden"></div>
+
+        <div class="form-group">
+          <label for="loginIdentifier">Email or Username</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <input type="text" id="loginIdentifier" name="loginIdentifier" placeholder="john_doe or john@example.com" required>
+          </div>
+          <span class="error-msg" id="loginIdentifier-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+          <span class="error-msg" id="password-error"></span>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          <span class="btn-text">Log In</span>
+          <span class="spinner-small hidden" id="login-spinner"></span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="/register.html" class="auth-link">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="alert-container" class="alert-container"></div>
+
+  <!-- Javascript Modules -->
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

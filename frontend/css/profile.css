@@ -1,0 +1,192 @@
+/* ==========================================================================
+   MINI SOCIAL MEDIA PLATFORM - PROFILE & SETTINGS CSS
+   ========================================================================== */
+
+/* 1. PROFILE DETAILS PAGE LAYOUT */
+.profile-layout {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  max-width: 800px;
+}
+
+.profile-header-card {
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.profile-header-content {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.profile-avatar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  object-fit: cover;
+  border: 4px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  background-color: var(--primary);
+}
+
+.profile-details {
+  flex-grow: 1;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.profile-name {
+  font-family: var(--font-family-header);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.profile-username {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+/* Stats Row counters */
+.profile-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.stat-number {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.profile-bio {
+  font-size: 0.95rem;
+  color: hsl(0, 0%, 90%);
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+  margin-top: 0.8rem;
+  white-space: pre-line;
+}
+
+.profile-header-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
+}
+
+/* User's Post Timeline Badge & Header */
+.user-posts-container {
+  margin-top: 2.5rem;
+}
+
+.posts-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  border-bottom: 1.5px solid var(--border-color);
+  padding-bottom: 0.8rem;
+}
+
+/* 2. EDIT PROFILE & SETTINGS SCREENS */
+.settings-layout {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  max-width: 600px;
+}
+
+.settings-card {
+  padding: 2.5rem;
+}
+
+.settings-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.2rem;
+}
+
+.settings-title {
+  font-family: var(--font-family-header);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.settings-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+/* Mobile Responsiveness for Profile */
+@media (max-width: 680px) {
+  .profile-header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .profile-avatar-container {
+    width: 120px;
+    height: 120px;
+  }
+  .profile-name-row {
+    justify-content: center;
+  }
+  .profile-stats {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .profile-header-card {
+    padding: 1.5rem;
+  }
+  .settings-card {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post - Mini Social Media Platform</title>
+  <meta name="description" content="Share your thoughts or upload images on Mini Social Media.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/post.css"> <!-- Reuses post layouts or compose layouts -->
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="dark-theme">
+  <!-- Navigation Bar -->
+  <header class="app-header glassmorphic">
+    <div class="header-container">
+      <a href="/index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">Mini</span>Social
+      </a>
+      
+      <!-- Global Search -->
+      <div class="search-bar-container">
+        <input type="text" id="search-input" placeholder="Search users by name or username..." aria-label="Search users">
+        <button id="search-btn" class="search-btn" aria-label="Run search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <div id="search-results-dropdown" class="search-dropdown hidden glassmorphic"></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="main-nav">
+        <div class="nav-loading spinner-small"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Create Post Container -->
+  <main class="create-post-layout container">
+    <div class="compose-card glassmorphic">
+      <div class="compose-header">
+        <h1 class="compose-title">Create a Post</h1>
+        <p class="compose-subtitle">Share your latest thoughts, ideas, or photos with everyone</p>
+      </div>
+
+      <!-- Create Post Form -->
+      <form id="create-post-form" class="compose-form" novalidate>
+        <div id="form-errors" class="form-errors-container hidden"></div>
+
+        <div class="form-group">
+          <label for="caption">What's on your mind?</label>
+          <div class="input-wrapper">
+            <textarea id="caption" name="caption" placeholder="Write something inspiring..." rows="5" required></textarea>
+          </div>
+          <span class="error-msg" id="caption-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Post Image URL (Optional)</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <input type="url" id="image" name="image" placeholder="https://images.unsplash.com/photo-..." autocomplete="off">
+          </div>
+          <span class="error-msg" id="image-error"></span>
+        </div>
+
+        <!-- Live Preview of Post Image URL -->
+        <div id="image-preview-container" class="image-preview-container hidden">
+          <p class="preview-label">Image Preview</p>
+          <div class="preview-frame">
+            <img id="image-preview" src="" alt="URL Preview">
+          </div>
+        </div>
+
+        <div class="compose-actions">
+          <button type="button" onclick="window.location.href='/index.html'" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="post-submit-btn" class="btn btn-primary">
+            <span class="btn-text">Publish Post</span>
+            <span class="spinner-small hidden" id="post-spinner"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="alert-container" class="alert-container"></div>
+
+  <!-- Javascript Modules -->
+  <script type="module" src="/js/post.js"></script>
+</body>
+</html>

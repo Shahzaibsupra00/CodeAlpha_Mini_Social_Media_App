@@ -1,0 +1,394 @@
+/* ==========================================================================
+   MINI SOCIAL MEDIA PLATFORM - POST & COMMENTS CSS
+   ========================================================================== */
+
+/* 1. POST CARD TIMELINE COMPONENT */
+.post-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-author-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.post-author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--border-radius-full);
+  object-fit: cover;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--primary);
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-author-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+.post-author-name:hover {
+  color: var(--primary-hover);
+}
+
+.post-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Post Actions dropdown menu (Edit/Delete options) */
+.post-options {
+  position: relative;
+}
+
+.post-options-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0.25rem;
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+.post-options-trigger:hover {
+  color: var(--text-main);
+  background-color: var(--secondary);
+}
+
+.post-options-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 120px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.post-option-item {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.8rem;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+.post-option-item:hover {
+  background-color: var(--secondary);
+}
+.post-option-item.danger {
+  color: var(--error);
+}
+.post-option-item.danger:hover {
+  background-color: hsla(355, 80%, 55%, 0.1);
+}
+
+/* Post Body */
+.post-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.post-caption {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  white-space: pre-line;
+}
+
+.post-image-container {
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  max-height: 480px;
+  background: hsla(222, 20%, 6%, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+.post-image:hover {
+  transform: scale(1.015);
+}
+
+/* Post Actions Footer (Like, Comment counts) */
+.post-actions-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.5rem 0.2rem;
+}
+
+.post-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--border-radius-full);
+}
+.post-action-btn:hover {
+  color: var(--text-main);
+  background-color: var(--secondary);
+}
+.post-action-btn svg {
+  stroke-width: 2px;
+  transition: transform var(--transition-fast);
+}
+
+/* Liked state style */
+.post-action-btn.liked {
+  color: var(--accent-pink);
+}
+.post-action-btn.liked svg {
+  fill: var(--accent-pink);
+  stroke: var(--accent-pink);
+  animation: pulse-heart 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes pulse-heart {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* 2. COMMENTS SECTION DRAWER */
+.comments-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 0.5rem;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+
+.comment-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.5rem;
+  border-radius: var(--border-radius-sm);
+  background: hsla(222, 20%, 6%, 0.4);
+}
+
+.comment-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--border-radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--primary);
+}
+
+.comment-content {
+  flex-grow: 1;
+  font-size: 0.85rem;
+}
+
+.comment-author-name {
+  font-weight: 600;
+  color: var(--text-main);
+  margin-right: 0.4rem;
+}
+.comment-author-name:hover {
+  color: var(--primary-hover);
+}
+
+.comment-text {
+  color: hsl(0, 0%, 90%);
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+}
+
+.comment-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.comment-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+.comment-delete-btn:hover {
+  color: var(--error);
+}
+
+/* Write comment input drawer */
+.comment-form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.2rem;
+}
+
+.comment-input-wrapper {
+  flex-grow: 1;
+}
+.comment-input-wrapper input {
+  width: 100%;
+  padding: 0.55rem 1rem;
+  background: hsla(222, 20%, 6%, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-full);
+  outline: none;
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+.comment-input-wrapper input:focus {
+  border-color: var(--primary);
+  background: hsla(222, 20%, 4%, 0.95);
+}
+
+.comment-submit-btn {
+  background: var(--primary);
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+.comment-submit-btn:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+}
+.comment-submit-btn svg {
+  margin-left: 2px;
+}
+
+/* 3. COMPOSE POST PAGE LAYOUT */
+.create-post-layout {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  max-width: 600px;
+}
+
+.compose-card {
+  padding: 2.5rem;
+}
+
+.compose-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.2rem;
+}
+
+.compose-title {
+  font-family: var(--font-family-header);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.compose-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.compose-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.compose-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.image-preview-container {
+  margin: 1rem 0;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+  background: hsla(222, 20%, 6%, 0.5);
+}
+
+.preview-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.preview-frame {
+  max-height: 250px;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+.preview-frame img {
+  max-width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+}
+
+@media (max-width: 580px) {
+  .compose-card {
+    padding: 1.5rem;
+  }
+}

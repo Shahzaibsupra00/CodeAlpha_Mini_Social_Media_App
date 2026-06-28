@@ -1,0 +1,123 @@
+/* ==========================================================================
+   MINI SOCIAL MEDIA PLATFORM - RESPONSIVE CSS
+   ========================================================================= */
+
+/* Tablets / Medium Screens (1024px and below) */
+@media (max-width: 1024px) {
+  .feed-layout {
+    grid-template-columns: 240px 1fr;
+    gap: 1.5rem;
+  }
+  .sidebar-right {
+    display: none; /* Hide who to follow suggestions panel */
+  }
+}
+
+/* Landscape Phones / Small Tablets (820px and below) */
+@media (max-width: 820px) {
+  .feed-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+  .sidebar-left {
+    display: none; /* Hide left profile summary summary panel */
+  }
+  .app-header {
+    border-radius: 0;
+  }
+  .header-container {
+    height: auto;
+    flex-direction: column;
+    padding: 0.8rem 1rem;
+    gap: 0.6rem;
+  }
+  .search-bar-container {
+    max-width: 100%;
+    margin: 0.2rem 0;
+    order: 3; /* Search comes last in stacked layout */
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: space-around;
+    gap: 0.5rem;
+  }
+  .nav-item {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+/* Portrait Phones / Tiny screens (480px and below) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.8rem;
+  }
+  
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .nav-item span {
+    display: none; /* Icon-only navigation on extremely small devices */
+  }
+  .nav-item {
+    padding: 0.5rem;
+    border-radius: var(--border-radius-full);
+  }
+
+  .post-card {
+    padding: 1rem;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .create-post-trigger {
+    padding: 0.8rem;
+  }
+  .trigger-btn {
+    font-size: 0.8rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .profile-header-card {
+    padding: 1rem;
+    border-radius: var(--border-radius-sm);
+  }
+  
+  .profile-avatar-container {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .profile-name {
+    font-size: 1.5rem;
+  }
+  
+  .profile-stats {
+    gap: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 1rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .settings-card, .compose-card {
+    padding: 1rem 0.8rem;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .alert-container {
+    bottom: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+  
+  .alert {
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+  }
+}

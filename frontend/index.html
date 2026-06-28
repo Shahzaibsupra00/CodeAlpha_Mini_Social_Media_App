@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed - Mini Social Media Platform</title>
+  <meta name="description" content="Explore and connect on Mini Social Media. Share posts, write comments, like, and follow friends.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/feed.css">
+  <link rel="stylesheet" href="/css/post.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="dark-theme">
+  <!-- Navigation Bar -->
+  <header class="app-header glassmorphic">
+    <div class="header-container">
+      <a href="/index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">Mini</span>Social
+      </a>
+      
+      <!-- Global Search -->
+      <div class="search-bar-container">
+        <input type="text" id="search-input" placeholder="Search users by name or username..." aria-label="Search users">
+        <button id="search-btn" class="search-btn" aria-label="Run search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <!-- Search Results Dropdown -->
+        <div id="search-results-dropdown" class="search-dropdown hidden glassmorphic"></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="main-nav">
+        <!-- Dynmically rendered via auth.js/feed.js -->
+        <div class="nav-loading spinner-small"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Feed Layout -->
+  <main class="feed-layout container">
+    <!-- Left Sidebar: Profile Card (Logged-in User) -->
+    <aside class="sidebar-left">
+      <div id="sidebar-profile-card" class="profile-summary-card glassmorphic hidden">
+        <!-- Dynamically injected -->
+      </div>
+    </aside>
+
+    <!-- Center Column: Post Timeline -->
+    <section class="timeline-container">
+      <!-- Create Post Trigger Card -->
+      <div class="create-post-trigger glassmorphic">
+        <div class="trigger-avatar" id="trigger-user-avatar">
+          <div class="avatar-placeholder">U</div>
+        </div>
+        <button onclick="window.location.href='/create-post.html'" class="trigger-btn" id="create-post-trigger-btn">
+          What's on your mind? Share a post...
+        </button>
+      </div>
+
+      <!-- Timeline Filter / Status -->
+      <div class="timeline-header">
+        <h1 class="section-title">Recent Feed</h1>
+        <span id="feed-status" class="feed-status">Checking posts...</span>
+      </div>
+
+      <!-- Feed Loader -->
+      <div id="feed-loader" class="feed-loader hidden">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Posts Feed Container -->
+      <div id="posts-container" class="posts-list">
+        <!-- Dynamically injected via feed.js -->
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Suggested Connections -->
+    <aside class="sidebar-right">
+      <div class="suggestions-card glassmorphic">
+        <h2 class="sidebar-title">Who to Follow</h2>
+        <div id="suggestions-container" class="suggestions-list">
+          <!-- Dynamically injected -->
+          <div class="loading-placeholder">Loading suggestions...</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Global Modals / Alerts -->
+  <div id="alert-container" class="alert-container"></div>
+
+  <!-- Javascript Modules -->
+  <script type="module" src="/js/feed.js"></script>
+</body>
+</html>
